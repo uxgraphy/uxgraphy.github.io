@@ -17,6 +17,8 @@
     capture_pageleave: true,
     autocapture: true,
     capture_heatmaps: true,
+    capture_dead_clicks: true,
+    capture_exceptions: true,
     disable_session_recording: false
   });
 
