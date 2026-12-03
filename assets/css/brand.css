@@ -1721,6 +1721,22 @@ footer .logo-link .sig{
   line-height:37.4px!important
 }
 
+/* Soft white fade behind the craft heading block so the grid stays calm behind text */
+
+#ui-work-v1-2 .craft-head{
+  position:relative;
+  isolation:isolate
+}
+
+#ui-work-v1-2 .craft-head::before{
+  content:"";
+  position:absolute;
+  inset:-56px -112px;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,255,255,.4) 25%,rgba(255,255,255,0) 100%)
+}
+
 #ui-work-v1-2 .carousel-inner{
   margin-top:0;
   margin-bottom:-29px;
