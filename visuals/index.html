@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C00L9YWZW7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  gtag('js', new Date());
+  gtag('config', 'G-C00L9YWZW7');
+</script>
+
+<script type="text/javascript">
+  (function (c, l, a, r, i, t, y) {
+    c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+    t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+    y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+  })(window, document, "clarity", "script", "rg7wif6lt8");
+</script>
+
+<script src="../assets/js/posthog-init.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UI Work — Somnath Nabajja</title>
+<meta name="description" content="UI design from live products and personal projects: Integration Checker, Commit.live, Swoosh and Freshoo.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Visual Side of My Work — Somnath Nabajja">
+<meta property="og:description" content="UI design from live products and personal projects.">
+<meta property="og:url" content="https://uxgraphy.github.io/visuals/">
+<meta property="og:image" content="https://uxgraphy.github.io/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Visual Side of My Work — Somnath Nabajja">
+<meta name="twitter:description" content="UI design from live products and personal projects.">
+<meta name="twitter:image" content="https://uxgraphy.github.io/assets/img/og-image.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="../assets/img/brand/sn-favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..900&display=swap">
+<link rel="stylesheet" href="../assets/css/tailwind.css">
+<link rel="stylesheet" href="../assets/css/brand.css">
+<style>
+  /* hi-res: atoms from the site (brand.css, tailwind.css): Google Sans Flex, ink #1e1e1e, muted #6b665f, hairline #e4e1d6, cream #f8f7f1, 56px grid */
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 16px/24px 'Google Sans Flex', system-ui, sans-serif; color: #1e1e1e; background: #fff; -webkit-font-smoothing: antialiased; }
+  .v { display: none; max-width: 1040px; margin: 0 auto; padding: 112px 24px; }
+  .v.on { display: block; }
+
+  .stack > * + * { margin-top: 8px; }
+  .proj + .proj { margin-top: 56px; }
+  .proj[id] { scroll-margin-top: 168px; } /* clears the 112px sticky header plus one 56px grid cell, for carousel deep links */
+  /* hero runs into the cards: no bottom curve or line */
+  .x-hero { border-bottom-left-radius: 0; }
+  .x-hero::after { display: none; }
+  /* footer: no top-left curve or line */
+  .s-wrap > footer { border-top-left-radius: 0 !important; }
+  .s-wrap > footer::before { display: none; }
+  /* snap to the 56px grid: hero 6 cells, card width 19 cells, card heights whole cells (extra space goes above the screens) */
+  @media (min-width: 1112px) {
+    .x-hero { height: 336px; overflow: visible; }
+    #b { padding-top: 0; } /* cards pulled up 2 cells, first card starts right under the hero */
+    .proj { display: flex; flex-direction: column; justify-content: space-between; min-height: 728px; }
+    .proj.mob { min-height: 896px; }
+  }
+  .label { font-size: 13px; line-height: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #6b665f; }
+  .hero { display: block; width: min(1280px, 100vw - 48px); max-width: none; position: relative; left: 50%; transform: translateX(-50%); border-radius: 24px; }
+
+  .meta { display: grid; grid-template-columns: repeat(4, 112px) max-content; gap: 24px 32px; margin-top: 16px !important; padding: 8px 0; border-top: 1px solid #e4e1d6; border-bottom: 1px solid #e4e1d6; }
+  @media (min-width: 761px) { .meta:has(> :nth-child(6)) { grid-template-columns: repeat(5, 112px) max-content; } } /* company projects add a Company column; mobile keeps 2 columns */
+  .meta .stack > * + * { margin-top: 2px; }
+  .meta .label { display: block; font-size: 11px; line-height: 16px; color: #9a958e; }
+  .meta div div { font-size: 14px; line-height: 20px; font-weight: 500; color: #857f78; }
+  .flow { display: flex; gap: 24px; justify-content: center; align-items: flex-start; }
+  .flow .cap { text-align: center; font-size: 14px; line-height: 20px; color: #6b665f; margin-top: 16px; }
+  /* phones: drawn at 260px, shown at 268px so 3 phones + 2 gaps = 900px, the meta row's width */
+  .flow.phones { gap: 48px; }
+  .flow.phones > div > .phone-mix, .flow.phones > div > .phone-shot, .flow.phones > div > .dev { zoom: 1.0308; }
+  @media (max-width: 760px) { .v { padding: 56px 24px; } .proj + .proj { margin-top: 40px; } .meta { grid-template-columns: repeat(2, 1fr); } .flow { flex-wrap: wrap; } .hero { border-radius: 12px; } }
+  h1 { font-size: 44px; line-height: 52px; font-weight: 600; letter-spacing: -.01em; }
+  h2 { font-size: 36px; line-height: 44px; font-weight: 600; letter-spacing: -.01em; }
+  @media (max-width: 760px) { h1 { font-size: 32px; line-height: 40px; } h2 { font-size: 24px; line-height: 32px; } }
+  .muted { color: #6b665f; }
+  h2 .num { color: #6b665f; font-weight: 500; margin-right: 16px; }
+  .lede { font-size: 20px; line-height: 28px; }
+
+  /* layered phones from the ui/ folder */
+  .dev { position: relative; width: 260px; flex: none; background: center / 100% 100% no-repeat; }
+  /* Swoosh: cosmic orange iPhone, built in CSS */
+  .dev.sw { aspect-ratio: 830 / 1686; border-radius: 44px; background: linear-gradient(150deg, #f0a06a 0%, #c9652c 22%, #e98a4e 50%, #b3561f 78%, #e6915a 100%); box-shadow: 0 1px 2px rgba(0, 0, 0, .25); }
+  .dev.sw::before { content: ""; position: absolute; inset: 3px; border-radius: 41px; background: #0b0b0b; }
+  .dev.sw::after { content: ""; position: absolute; left: -2px; top: 21%; width: 2px; height: 14%; border-radius: 2px 0 0 2px; background: #c9652c; box-shadow: 0 -40px 0 -0px #c9652c; }
+  .dev.fr { aspect-ratio: 368 / 750; background-image: url(../assets/img/ui/devices/iphone-17-pro-deep-blue.svg); }
+  .dev .screen { position: absolute; overflow: hidden; display: flex; flex-direction: column; }
+  .dev.sw .screen { inset: 10px; border-radius: 34px; background: url(../assets/img/ui/swoosh/texture-paper.png) 0 0 / 80px; }
+  .dev.fr .screen { inset: 2.2% 4.4%; border-radius: 32px; background: #283650; }
+  .phone-shot { display: block; width: 260px; flex: none; }
+  /* skin from the shared phone image, scrolled body laid over its content area */
+  .phone-mix { position: relative; width: 260px; }
+  .phone-mix .body { position: absolute; top: 15.9%; bottom: 1.8%; left: 3.6%; right: 3.6%; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 0 43px calc(260px * 26 / 830); border-radius: 0 0 34px 34px; background: linear-gradient(rgba(246, 243, 235, .8), rgba(246, 243, 235, .8)), url(../assets/img/ui/swoosh/texture-paper.png) 0 0 / 80px; }
+  /* menu redrawn on top so nothing from the Home screen shows through it */
+  .phone-mix .body.top { justify-content: flex-start; }
+  .phone-mix .body.end { padding-bottom: 55px; } /* 43px menu + 12px end-of-page space */
+  .phone-mix .nav { position: absolute; left: 3.6%; right: 3.6%; bottom: 1.8%; height: 8.2%; border-radius: 0 0 34px 34px; background: rgba(246, 243, 235, .9); -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px); border-top: 1px solid rgba(0, 0, 0, .06); display: flex; justify-content: center; }
+  /* menu art at true scale (600 of 830 px), top on the menu line, like Home */
+  .phone-mix .nav img { width: calc(260px * 600 / 830); height: auto; align-self: flex-start; }
+  /* body art at true scale (762 of 830 px), bleeding off the right edge like Home */
+  .phone-mix .body img { display: block; width: calc(260px * 762 / 830); max-width: none; flex: none; }
+  .dev .sb, .dev .nav { flex: none; display: block; width: 100%; }
+  .dev .island { position: absolute; top: 1.3%; left: 50%; width: 28%; transform: translateX(-50%); z-index: 2; }
+  .dev .body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .dev .body.end { justify-content: flex-end; }
+  .dev .body img { flex: none; }
+  .dev.sw .body { padding: 0 2.6%; }
+  .dev .body img { display: block; width: 100%; }
+  .dev.sw .search { flex: none; display: block; width: 88%; margin: 2px auto 8px; }
+  .dev.sw .nav { width: 100%; padding: 2px 12% 16px; border-top: 1px solid rgba(0, 0, 0, .06); background: rgba(120, 90, 50, .05); }
+  .dev.sw .island { top: 2.9%; width: 26.5%; }
+  .dev.sw .search { margin: 4px auto 10px; }
+  /* Freshoo status bar floats over the content, like the app: dark icons on the hero, white (status-bar-light) over the scrolled blur */
+  .dev.fr .sb { position: absolute; z-index: 3; top: 0; left: 0; right: 0; width: 86%; margin: 8px auto 0; }
+  /* progressive blur under the status bar on scrolled screens: same stack as the app (20px max), scaled to this 237px screen */
+  .dev.fr .pblur { position: absolute; z-index: 2; inset: 0 0 auto 0; height: 13.6%; pointer-events: none; }
+  .dev.fr .pblur i { position: absolute; inset: 0; border-radius: 32px 32px 0 0; } /* backdrop-filter ignores the screen's rounded clip, so round each layer or the page shows in the corners */
+  .dev.fr .pblur i:nth-child(1) { -webkit-backdrop-filter: blur(0.4px); backdrop-filter: blur(0.4px); -webkit-mask: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%); mask: linear-gradient(to top, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%); }
+  .dev.fr .pblur i:nth-child(2) { -webkit-backdrop-filter: blur(0.8px); backdrop-filter: blur(0.8px); -webkit-mask: linear-gradient(to top, transparent 12.5%, #000 25.0%, #000 37.5%, transparent 50.0%); mask: linear-gradient(to top, transparent 12.5%, #000 25.0%, #000 37.5%, transparent 50.0%); }
+  .dev.fr .pblur i:nth-child(3) { -webkit-backdrop-filter: blur(1.6px); backdrop-filter: blur(1.6px); -webkit-mask: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%); mask: linear-gradient(to top, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%); }
+  .dev.fr .pblur i:nth-child(4) { -webkit-backdrop-filter: blur(3.3px); backdrop-filter: blur(3.3px); -webkit-mask: linear-gradient(to top, transparent 37.5%, #000 50.0%, #000 62.5%, transparent 75.0%); mask: linear-gradient(to top, transparent 37.5%, #000 50.0%, #000 62.5%, transparent 75.0%); }
+  .dev.fr .pblur i:nth-child(5) { -webkit-backdrop-filter: blur(6.6px); backdrop-filter: blur(6.6px); -webkit-mask: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%); mask: linear-gradient(to top, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%); }
+  .dev.fr .pblur i:nth-child(6) { -webkit-backdrop-filter: blur(13px); backdrop-filter: blur(13px); -webkit-mask: linear-gradient(to top, transparent 62.5%, #000 75%); mask: linear-gradient(to top, transparent 62.5%, #000 75%); }
+  .dev.fr .pblur i:nth-child(7) { background: linear-gradient(rgba(40, 54, 80, .85), rgba(40, 54, 80, .55) 50%, transparent); }
+  /* footer: one 112px grid row, content centred (site does this with its grid-snap script) */
+  .s-wrap > footer { min-height: 112px; display: flex; align-items: center; }
+
+  /* project card: tint #efeee6, text inside, screen flush to the bottom, lifted by an even shadow, light inner shadow along the bottom edge */
+  .proj { width: min(1064px, 100vw - 48px); position: relative; left: 50%; transform: translateX(-50%); background: #efeee6; border-radius: 24px; padding: 56px 70px 0; /* 1 grid cell top, 1.25 cells left and right */ overflow: hidden; }
+  .proj.mob { padding-bottom: 56px; }
+  .proj .meta { border-color: #e0ded4; }
+  /* inner shadow at the card's bottom edge: short and light so it reads as an edge, not a grey wash over the screen */
+  .proj:not(.mob)::after { content: ""; position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(rgba(30, 30, 30, 0), rgba(30, 30, 30, .08)); pointer-events: none; }
+  .shot .stage { overflow: hidden; aspect-ratio: 924 / 489; /* wider screen, same height: card stays 13 cells */ /* card fits 830px viewport: 112 header + 715 card */ border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgba(30, 30, 30, .08), 0 2px 6px rgba(30, 30, 30, .06), 0 0 40px rgba(30, 30, 30, .14); }
+  .stage img { display: block; width: 100%; height: auto; }
+  @media (max-width: 760px) { .proj { padding: 32px 24px 0; border-radius: 12px; } .proj.mob { padding-bottom: 32px; } .shot .stage { aspect-ratio: 4 / 3; border-radius: 8px 8px 0 0; } }
+  /* same column as other pages: 1140 container, 40px gutter from 768 up */
+  @media (min-width: 768px) { .proj { width: min(1064px, 100vw - 80px); } }
+  @media (max-width: 1139px) { .flow.phones { flex-wrap: wrap; row-gap: 40px; } }
+
+  /* final card style: warm neutral #f3f1ea (between page cream and site neutral #f1efe7), round, centred, site neutrals for text, lines and screen shadow (screens carry the colour) */
+  #b .proj { border-radius: 56px; background: #f3f1ea; } #b .shot .stage { border-radius: 12px 12px 0 0; } /* small radius: 28px clipped the screen corners (sidebar, avatar) */
+  #b .proj > .stack { text-align: center; }
+  #b .meta { justify-content: center; border-color: rgba(30, 30, 30, .1); }
+  #b .proj h2 { color: #1e1e1e; }
+  #b .proj .muted { color: #6b665f; }
+  #b .proj .meta .label { color: #9a958e; }
+  #b .proj .meta div div { color: #57524b; }
+  #b .shot .stage { box-shadow: 0 0 0 1px rgba(30, 30, 30, .08), 0 2px 6px rgba(30, 30, 30, .06), 0 0 40px rgba(30, 30, 30, .14); }
+
+
+</style>
+</head>
+<body>
+<div id="content" class="min-h-screen flex flex-col">
+    <!-- ===================== Header ===================== -->
+    <header id="site-header" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-[#efefef]">
+      <nav class="mx-auto w-full px-6 flex items-center justify-between py-7 !max-w-[1140px]">
+        <a href="../index.html" class="logo-link font-semibold text-lg text-[#1e1e1e] hover:text-[#1e1e1e] whitespace-nowrap" aria-label="Somnath Nabajja, home">
+          Somnath <span class="text-[#F45E22]">Nabajja</span><img class="sig" src="../assets/img/brand/signature-a.svg" alt="Somnath Nabajja">
+        </a>
+        <div class="hidden md:flex items-center gap-1 glow-menu" id="glow-menu">
+          <a href="../index.html" class="glow-logo" aria-label="Somnath Nabajja, home">
+            <b>SOMNATH</b><b>Nabajja</b><img class="sig" src="../assets/img/brand/signature-a.svg" alt="Somnath Nabajja">
+          </a>
+          <a href="../index.html#case-studies" class="glow-item"><span class="glow-bg"></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Case Studies</span></a>
+          <a href="../career-tidbits.html" class="glow-item"><span class="glow-bg"></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Career Tidbits</span></a>
+          <a href="../built-with-ai.html" class="glow-item"><span class="glow-bg"></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Built with AI</span></a>
+          <a href="../writeups.html" class="glow-item"><span class="glow-bg"></span><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><span>Writeups</span></a>
+        </div>
+        <button id="nav-burger" class="md:hidden shrink-0" aria-label="Open menu" aria-expanded="false">
+          <span class="bg-bar b1"></span><span class="bg-bar b2"></span><span class="bg-bar b3"></span>
+        </button>
+      </nav>
+      <div id="mobile-menu" class="md:hidden absolute top-full left-0 right-0 z-40 px-6 py-4 flex flex-col divide-y divide-[#efefef] border-b border-[#efefef] bg-white rounded-b-xl">
+        <a href="../index.html#case-studies" class="m-link py-3 font-medium text-sm text-[#1e1e1e] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>Case Studies</span></a>
+        <a href="../career-tidbits.html" class="m-link py-3 font-medium text-sm text-[#1e1e1e] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg><span>Career Tidbits</span></a>
+        <a href="../built-with-ai.html" class="m-link py-3 font-medium text-sm text-[#1e1e1e] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg><span>Built with AI</span></a>
+        <a href="../writeups.html" class="m-link py-3 font-medium text-sm text-[#1e1e1e] transition-colors"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg><span>Writeups</span></a>
+      </div>
+    </header>
+    <div id="menu-scrim" class="fixed inset-0 z-30 bg-black/80 md:hidden" aria-hidden="true"></div>
+<main class="flex-1">
+
+<!-- ===================== B: Project cards ===================== -->
+<!-- ===================== Intro (site hero band) ===================== -->
+<div class="s-wrap ![--prev:transparent] ![--next:transparent]">
+  <section class="x-hero">
+    <div class="mx-auto w-full px-6 py-12 md:py-16 !max-w-[1140px]">
+      <div class="flex flex-wrap -mx-3 gap-y-4">
+        <div class="w-full px-3">
+          <h1 class="heading-title">The Visual Side of My Work</h1>
+          <p class="heading-3 mb-0"><span>UI design from live products and personal projects.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<section class="v on" id="b">
+  <!-- block template repeated -->
+  <div class="proj" id="integration-checker">
+  <div class="stack">
+    <h2>Integration Checker</h2>
+    <p class="muted">Helps developers verify their MoEngage SDK setup before release</p>
+    <div class="meta">
+      <div class="stack"><span class="label">Company</span><div>MoEngage</div></div>
+      <div class="stack"><span class="label">Domain</span><div>MarTech</div></div>
+      <div class="stack"><span class="label">Market</span><div>B2B</div></div>
+      <div class="stack"><span class="label">Platform</span><div>Web app</div></div>
+      <div class="stack"><span class="label">My role</span><div>Solo designer</div></div>
+      <div class="stack"><span class="label">Status</span><div>Live</div></div>
+    </div>
+  </div>
+  <div class="shot" style="margin-top:24px"><div class="stage"><img src="assets/integration-checker-screen.webp" alt="Integration Checker, validation log"></div></div>
+  </div>
+
+  <div class="proj" id="commit-live">
+  <div class="stack">
+    <h2>Commit.live</h2>
+    <p class="muted">Coding environment for GreyAtom learners, no setup needed</p>
+    <div class="meta">
+      <div class="stack"><span class="label">Company</span><div>GreyAtom</div></div>
+      <div class="stack"><span class="label">Domain</span><div>EdTech</div></div>
+      <div class="stack"><span class="label">Market</span><div>B2C</div></div>
+      <div class="stack"><span class="label">Platform</span><div>Web app</div></div>
+      <div class="stack"><span class="label">My role</span><div>Solo designer</div></div>
+      <div class="stack"><span class="label">Status</span><div>Shipped 2022</div></div>
+    </div>
+  </div>
+  <div class="shot" style="margin-top:24px"><div class="stage"><img src="assets/commit-live-screen.webp" alt="Commit.live, lessons"></div></div>
+  </div>
+
+  <div class="proj mob" id="swoosh">
+  <div class="stack">
+    <h2>Swoosh</h2>
+    <p class="muted">Easy everyday meals, created by celebrity chefs</p>
+    <div class="meta">
+      <div class="stack"><span class="label">Project Type</span><div>Independent</div></div>
+      <div class="stack"><span class="label">Domain</span><div>Food</div></div>
+      <div class="stack"><span class="label">Market</span><div>B2C</div></div>
+      <div class="stack"><span class="label">Platform</span><div>Mobile app</div></div>
+      <div class="stack"><span class="label">My role</span><div>Solo designer</div></div>
+    </div>
+  </div>
+  <div class="flow phones" style="margin-top:24px">
+    <div><img class="phone-shot" src="../assets/img/ui/swoosh/home-phone.webp" alt="Swoosh home"><p class="cap">Home</p></div>
+    <div><div class="phone-mix"><img class="phone-shot" src="../assets/img/ui/swoosh/home-phone.webp" alt=""><div class="body top"><img src="../assets/img/ui/swoosh/home-body.png" alt="Swoosh home, snacks and chefs" style="margin-top:-306px"></div><div class="nav"><img src="../assets/img/ui/swoosh/nav-bar.png" alt=""></div></div><p class="cap">Snacks and Chefs</p></div>
+    <div><div class="phone-mix"><img class="phone-shot" src="../assets/img/ui/swoosh/home-phone.webp" alt=""><div class="body end"><img src="../assets/img/ui/swoosh/home-body.png" alt="Swoosh home, cook with what you have"></div><div class="nav"><img src="../assets/img/ui/swoosh/nav-bar.png" alt=""></div></div><p class="cap">Cook with What You Have</p></div>
+  </div>
+  </div>
+
+  <div class="proj mob" id="freshoo">
+  <div class="stack">
+    <h2>Freshoo</h2>
+    <p class="muted">Skip the city, discover the top 10 treks near you</p>
+    <div class="meta">
+      <div class="stack"><span class="label">Project Type</span><div>Independent</div></div>
+      <div class="stack"><span class="label">Domain</span><div>Travel</div></div>
+      <div class="stack"><span class="label">Market</span><div>B2C</div></div>
+      <div class="stack"><span class="label">Platform</span><div>Mobile app</div></div>
+      <div class="stack"><span class="label">My role</span><div>Solo designer</div></div>
+    </div>
+  </div>
+  <div class="flow phones" style="margin-top:24px">
+    <div><div class="dev fr"><div class="screen">
+      <img class="sb" src="../assets/img/ui/freshoo/status-bar.png" alt="">
+      <div class="body"><img src="../assets/img/ui/freshoo/explore.png" alt="Freshoo, explore"></div>
+      <img class="nav" src="../assets/img/ui/freshoo/nav-bar.png" alt="">
+    </div></div><p class="cap">Explore</p></div>
+    <div><div class="dev fr"><div class="screen">
+      <img class="sb" src="../assets/img/ui/freshoo/status-bar-light.png" alt="">
+      <div class="pblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="body end"><img src="../assets/img/ui/freshoo/explore.png" alt="Freshoo, more treks"></div>
+      <img class="nav" src="../assets/img/ui/freshoo/nav-bar.png" alt="">
+    </div></div><p class="cap">More Treks</p></div>
+    <div><div class="dev fr"><div class="screen">
+      <img class="sb" src="../assets/img/ui/freshoo/status-bar-light.png" alt="">
+      <div class="pblur" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="body end"><img src="../assets/img/ui/freshoo/trek-details.png" alt="Freshoo, trek details"></div>
+      <img class="nav" src="../assets/img/ui/freshoo/nav-bar.png" alt="">
+    </div></div><p class="cap">Trek Details</p></div>
+  </div>
+  </div>
+</section>
+</div>
+</main>
+
+    <!-- ===================== Footer ===================== -->
+    <div class="s-wrap ![--prev:transparent] ![--next:transparent]">
+      <footer class="py-6 border-t border-[#efefef]">
+        <div class="mx-auto w-full px-6 flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4 text-center sm:text-left !max-w-[1140px]">
+          <a href="../index.html" class="logo-link no-underline font-semibold text-base text-[#1e1e1e] hover:text-[#1e1e1e] whitespace-nowrap" aria-label="Somnath Nabajja, home">
+            Somnath <span class="text-[#F45E22]">Nabajja</span><img class="sig" src="../assets/img/brand/signature-a.svg" alt="Somnath Nabajja">
+          </a>
+          <p class="m-0 text-base text-[#6b665f] flex items-center gap-2 justify-center sm:justify-end">
+            <span class="inline-flex items-center gap-1 font-medium text-[#1e1e1e] whitespace-nowrap">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g fill="#DA7756">
+                  <rect x="10.75" y="1" width="2.5" height="7" rx="1.25"/>
+                  <rect x="10.75" y="16" width="2.5" height="7" rx="1.25" />
+                  <rect x="10.75" y="1" width="2.5" height="7" rx="1.25" transform="rotate(45 12 12)"/>
+                  <rect x="10.75" y="16" width="2.5" height="7" rx="1.25" transform="rotate(45 12 12)"/>
+                  <rect x="10.75" y="1" width="2.5" height="7" rx="1.25" transform="rotate(90 12 12)"/>
+                  <rect x="10.75" y="16" width="2.5" height="7" rx="1.25" transform="rotate(90 12 12)"/>
+                  <rect x="10.75" y="1" width="2.5" height="7" rx="1.25" transform="rotate(135 12 12)"/>
+                  <rect x="10.75" y="16" width="2.5" height="7" rx="1.25" transform="rotate(135 12 12)"/>
+                </g>
+              </svg>
+              Built with Claude
+            </span>
+            <span aria-hidden="true">
+              |
+            </span>
+            <span class="whitespace-nowrap">
+              &copy;<span id="copy-year"></span>
+            </span>
+          </p>
+        </div>
+      </footer>
+</div>
+<script>document.getElementById('copy-year').textContent = new Date().getFullYear();</script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

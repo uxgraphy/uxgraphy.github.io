@@ -2639,33 +2639,101 @@ body{
 
 /* ---- ui-carousel-size ---- */
 
-/* UI work carousel: height is always a whole number of 56px grid units (same 1420:850 shape), and the snap script moves its top onto a grid line.
-   Desktop: 504 high (9 units, +2 from the old 393) x 842 wide. Narrower screens take the largest whole-unit height that fits inside the page margins.
+/* UI work carousel: height is always a whole number of 56px grid units, and the snap script moves its top onto a grid line.
+   --h: base slot height (1420:850 shape that fits the page margins; 504 on desktop). It sets the phones' width.
+   --H: slot height = --h + 2 cells (616 on desktop), so the phones show more of their screen.
+   --mh: MacBook height. As tall as the slot when it fits the width (--av), else 2 cells shorter at a time, so it stays centred with top and bottom on grid lines.
+   --sw: slot width, wide enough for the MacBook (1020 on desktop).
    Edge fade (--gut): 12px on phone, 24 to 96px from 768 up. */
 
 @supports (height:round(down,10px,56px)){
   #ui-work-v1-2 .carousel-inner{
-    --gut:12px
+    --gut:12px;
+    --h:round(down,calc((100vw - 72px) * 850 / 1420),56px);
+    --av:calc(100vw - 72px);
+    --H:calc(var(--h) + 112px);
+    --mh:calc(var(--H) - round(up,max(0px,calc(var(--H) - var(--av) * 1643 / 2720)),112px));
+    --sw:max(calc(var(--h) * 1420 / 850),calc(var(--mh) * 2720 / 1643))
   }
 
   #ui-work-v1-2 .carousel-stage{
-    --h:round(down,calc((100vw - 72px) * 850 / 1420),56px);
-    height:var(--h);
-    width:calc(var(--h) * 1420 / 850);
+    height:var(--H);
+    width:var(--sw);
     aspect-ratio:auto!important;
-    margin-left:auto;
-    margin-right:auto
+    margin-left:calc((100% - var(--sw)) / 2);
+    margin-right:calc((100% - var(--sw)) / 2)
   }
 
   @media(min-width:768px){
     #ui-work-v1-2 .carousel-inner{
-      --sw:842px;
+      --h:round(down,min(504px,calc((min(100vw,1140px) - 128px) * 850 / 1420)),56px);
+      --av:calc(min(100vw,1140px) - 112px);
       --gut:clamp(24px,calc((min(100vw,1140px) - 80px - var(--sw)) / 2),96px)
     }
+  }
+}
 
-    #ui-work-v1-2 .carousel-stage{
-      --h:round(down,min(504px,calc((min(100vw,1140px) - 128px) * 850 / 1420)),56px)
-    }
+/* ---- ui-carousel-devices ---- */
+
+/* Devices snap to the 56px grid. The grid's vertical lines sit 28px either side of the page centre, so a centred device spans an odd number of cells.
+   Each image is cropped to the device body (phone body = 40% of its image width, MacBook = 100%) with its top on the image top, so the device top sits on the carousel's top grid line.
+   Phones: nearest odd cell count to 40% of the base slot width, but never so narrow that the phone runs less than 1 cell past the slot bottom (else it floats above the shelf). Bottom clipped by the slot. MacBook: --mh tall, centred, so its top and bottom sit on grid lines (width follows its shape).
+   Phones stand on a shelf: the slot runs 1px past the bottom grid line so a 2px line covers it, two cells wider than the phone each side (capped to the slot width, so the faded ends are never clipped) and fading out over its last cell, with a soft oval shadow behind the phone's bottom corners. */
+
+@supports (height:round(down,10px,56px)){
+  #ui-work-v1-2 .snap-dev{
+    --stw:calc(var(--h) * 1420 / 850);
+    position:relative;
+    height:var(--H);
+    aspect-ratio:auto;
+    overflow:hidden
+  }
+
+  #ui-work-v1-2 .snap-dev img{
+    display:block;
+    max-width:none;
+    width:calc(var(--pw) / var(--r));
+    height:auto;
+    margin-left:calc((100% - var(--pw) / var(--r)) / 2)
+  }
+
+  #ui-work-v1-2 .snap-phone{
+    height:calc(var(--H) + 1px);
+    isolation:isolate;
+    --r:.4;
+    --pw:max(calc(round(nearest,calc(var(--stw) * .4 - 56px),112px) + 56px),calc(round(up,calc((var(--H) + 56px) * 758 / 1540 - 56px),112px) + 56px))
+  }
+
+  #ui-work-v1-2 .snap-mac{
+    --r:1;
+    --pw:calc(var(--mh) * 2720 / 1643)
+  }
+
+  #ui-work-v1-2 .snap-mac img{
+    margin-top:calc((var(--H) - var(--mh)) / 2)
+  }
+
+  #ui-work-v1-2 .snap-phone::before,#ui-work-v1-2 .snap-phone::after{
+    content:"";
+    position:absolute;
+    left:50%;
+    translate:-50% 0;
+    pointer-events:none
+  }
+
+  #ui-work-v1-2 .snap-phone::before{
+    z-index:-1;
+    bottom:1px;
+    width:calc(var(--pw) + 56px);
+    height:28px;
+    background:radial-gradient(ellipse 50% 100% at 50% 100%,rgba(30,20,10,.22),rgba(30,20,10,0) 100%)
+  }
+
+  #ui-work-v1-2 .snap-phone::after{
+    bottom:0;
+    width:min(calc(var(--pw) + 224px),100%);
+    height:2px;
+    background:linear-gradient(to right,rgba(185,185,190,0),#b9b9be 56px,#b9b9be calc(100% - 56px),rgba(185,185,190,0))
   }
 }
 
