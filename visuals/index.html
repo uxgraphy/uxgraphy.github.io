@@ -140,7 +140,7 @@
   .proj .meta { border-color: #e0ded4; }
   /* inner shadow at the card's bottom edge: short and light so it reads as an edge, not a grey wash over the screen */
   .proj:not(.mob)::after { content: ""; position: absolute; inset: auto 0 0; height: 24px; background: linear-gradient(rgba(30, 30, 30, 0), rgba(30, 30, 30, .08)); pointer-events: none; }
-  .shot .stage { overflow: hidden; aspect-ratio: 924 / 489; /* wider screen, same height: card stays 13 cells */ /* card fits 830px viewport: 112 header + 715 card */ border-radius: 12px 12px 0 0; box-shadow: 0 0 0 1px rgba(30, 30, 30, .08), 0 2px 6px rgba(30, 30, 30, .06), 0 0 40px rgba(30, 30, 30, .14); }
+  .shot .stage { overflow: hidden; aspect-ratio: 924 / 489; /* wider screen, same height: card stays 13 cells */ /* card fits 830px viewport: 112 header + 715 card */ border-radius: 8px 8px 0 0; box-shadow: 0 0 0 1px rgba(30, 30, 30, .08), 0 2px 6px rgba(30, 30, 30, .06), 0 0 40px rgba(30, 30, 30, .14); }
   .stage img { display: block; width: 100%; height: auto; }
   @media (max-width: 760px) { .proj { padding: 32px 24px 0; border-radius: 12px; } .proj.mob { padding-bottom: 32px; } .shot .stage { aspect-ratio: 4 / 3; border-radius: 8px 8px 0 0; } }
   /* same column as other pages: 1140 container, 40px gutter from 768 up */
@@ -148,7 +148,7 @@
   @media (max-width: 1139px) { .flow.phones { flex-wrap: wrap; row-gap: 40px; } }
 
   /* final card style: warm neutral #f3f1ea (between page cream and site neutral #f1efe7), round, centred, site neutrals for text, lines and screen shadow (screens carry the colour) */
-  #b .proj { border-radius: 56px; background: #f3f1ea; } #b .shot .stage { border-radius: 12px 12px 0 0; } /* small radius: 28px clipped the screen corners (sidebar, avatar) */
+  #b .proj { border-radius: 56px; background: #f3f1ea; } #b .shot .stage { border-radius: 8px 8px 0 0; } /* small radius: 28px clipped the screen corners (sidebar, avatar) */
   #b .proj > .stack { text-align: center; }
   #b .meta { justify-content: center; border-color: rgba(30, 30, 30, .1); }
   #b .proj h2 { color: #1e1e1e; }
