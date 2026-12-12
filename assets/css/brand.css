@@ -785,6 +785,12 @@
   transition:transform .45s cubic-bezier(.34,1.7,.5,1)!important
 }
 
+/* one raster for the whole hover: stops the soft-then-sharp flip when the scale settles */
+
+.cs-group .cs-card .cs-thumb{
+  will-change:transform
+}
+
 .cs-group .cs-card .cs-thumb-link:hover .cs-thumb{
   transform:scale(1.02)!important
 }
